@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Care · Agendar Transporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #1a7a48;
+      --verde-claro: #e8f5ee;
+      --azul: #0f5b99;
+      --azul-claro: #e8f2fb;
+      --laranja: #e8650a;
+      --bg: #f5f8f2;
+      --surface: #ffffff;
+      --text: #1a2210;
+      --muted: #5a6e50;
+      --border: #d4e0cc;
+      --radius: 20px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+
+    /* TOPO */
+    .topo {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      margin-bottom: 28px;
+      animation: sobir .5s ease;
+    }
+
+    .logo-circle {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #0f5b99, #1a7a48);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 36px;
+    }
+
+    .topo h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--verde);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .topo p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* CARD PRINCIPAL */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 4px 24px rgba(26,122,72,.1);
+      animation: sobir .5s ease .1s both;
+    }
+
+    /* STEPS */
+    .steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 28px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all .3s;
+    }
+
+    .step-dot.ativo {
+      background: var(--verde);
+      width: 28px;
+      border-radius: 5px;
+    }
+
+    .step-dot.feito { background: var(--verde); opacity: .4; }
+
+    /* STEP CONTENT */
+    .step { display: none; }
+    .step.ativo { display: block; animation: fadeIn .3s ease; }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--verde);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 8px;
+    }
+
+    .step-titulo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    /* CAMPOS */
+    .campo { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    label .emoji { font-size: 20px; margin-right: 6px; }
+
+    input, select, textarea {
+      font-family: 'Nunito', sans-serif;
+      width: 100%;
+      font-size: 19px;
+      font-weight: 600;
+      padding: 16px 18px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--verde);
+      box-shadow: 0 0 0 4px rgba(26,122,72,.12);
+    }
+
+    textarea { resize: none; min-height: 100px; }
+
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235a6e50' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 44px; }
+
+    /* OPÇÕES DE TIPO (botões grandes) */
+    .tipo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .tipo-btn {
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 12px;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tipo-btn:hover { border-color: var(--verde); background: var(--verde-claro); }
+
+    .tipo-btn.selecionado {
+      border-color: var(--verde);
+      background: var(--verde-claro);
+      box-shadow: 0 0 0 3px rgba(26,122,72,.15);
+    }
+
+    .tipo-btn .icone { font-size: 38px; }
+    .tipo-btn .rotulo { font-size: 16px; font-weight: 800; color: var(--text); }
+    .tipo-btn .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* SERVIÇO GRID */
+    .servico-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .servico-btn {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      transition: all .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .servico-btn .icone { font-size: 28px; }
+    .servico-btn:hover { border-color: var(--azul); background: var(--azul-claro); }
+    .servico-btn.selecionado { border-color: var(--azul); background: var(--azul-claro); box-shadow: 0 0 0 3px rgba(15,91,153,.12); }
+
+    /* NAVEGAÇÃO */
+    .nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .btn-voltar {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .2s;
+    }
+
+    .btn-voltar:hover { background: #f0f0ee; }
+
+    .btn-avancar {
+      flex: 1;
+      background: var(--verde);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      font-size: 19px;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      color: #fff;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-avancar:hover { background: #155e38; transform: translateY(-1px); }
+    .btn-avancar:active { transform: scale(.98); }
+    .btn-avancar:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    /* RESUMO */
+    .resumo-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1.5px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .resumo-item:last-child { border-bottom: none; }
+
+    .resumo-icone { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+
+    .resumo-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 2px;
+    }
+
+    .resumo-valor {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* SUCESSO */
+    .sucesso {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .sucesso-icon {
+      font-size: 72px;
+      margin-bottom: 16px;
+      display: block;
+      animation: bounce .6s ease;
+    }
+
+    .sucesso h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .sucesso p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .btn-wpp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+
+    .btn-wpp:hover { background: #1db954; transform: translateY(-2px); }
+
+    .btn-novo {
+      width: 100%;
+      background: transparent;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-novo:hover { background: #f0f0ee; }
+
+    /* ERRO */
+    .erro-msg {
+      display: none;
+      background: #fff2f2;
+      border: 2px solid #f0c8c5;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #c0392b;
+      margin-top: 12px;
+    }
+
+    .erro-msg.show { display: block; }
+
+    /* RODAPÉ */
+    .rodape {
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      animation: sobir .5s ease .2s both;
+    }
+
+    /* ANIMAÇÕES */
+    @keyframes sobir {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @media (max-width: 400px) {
+      .tipo-grid, .servico-grid { grid-template-columns: 1fr; }
+      .step-titulo { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topo">
+  <div class="logo-circle">🚗</div>
+  <h1>Premium Care Sorocaba</h1>
+  <p>Agende seu transporte de forma simples e rápida</p>
+</div>
+
+<div class="card">
+  <!-- INDICADOR DE STEPS -->
+  <div class="steps" id="steps"></div>
+
+  <!-- STEP 1: Quem é você? -->
+  <div class="step ativo" id="step-1">
+    <div class="step-label">Passo 1 de 5</div>
+    <div class="step-titulo">Olá! Quem vai usar o transporte? 👋</div>
+    <div class="step-desc">Escolha o tipo de passageiro:</div>
+
+    <div class="tipo-grid">
+      <button class="tipo-btn" data-tipo="idoso" onclick="selecionarTipo(this)">
+        <span class="icone">👴</span>
+        <span class="rotulo">Idoso</span>
+        <span class="sub">60 anos ou mais</span>
+      </button>
+      <button class="tipo-btn" data-tipo="crianca" onclick="selecionarTipo(this)">
+        <span class="icone">👧</span>
+        <span class="rotulo">Criança</span>
+        <span class="sub">Até 12 anos</span>
+      </button>
+    </div>
+
+    <div class="erro-msg" id="erro-1">Por favor, escolha o tipo de passageiro.</div>
+
+    <div class="nav">
+      <button class="btn-avancar" onclick="avancar(1)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Nome e telefone -->
+  <div class="step" id="step-2">
+    <div class="step-label">Passo 2 de 5</div>
+    <div class="step-titulo">Seus dados de contato 📋</div>
+    <div class="step-desc">Para entrarmos em contato com o orçamento.</div>
+
+    <div class="campo">
+      <label for="nome"><span class="emoji">👤</span> Nome completo</label>
+      <input type="text" id="nome" placeholder="Seu nome aqui..." autocomplete="name" inputmode="text">
+    </div>
+
+    <div class="campo">
+      <label for="telefone"><span class="emoji">📱</span> WhatsApp</label>
+      <input type="tel" id="telefone" placeholder="(15) 99999-9999" autocomplete="tel" inputmode="tel">
+    </div>
+
+    <div class="erro-msg" id="erro-2">Preencha seu nome e WhatsApp.</div>
+
+    <div class="nav">
+      <button class="btn-voltar" onclick="voltar(2)">←</button>
+      <button class="btn-avancar" onclick="avancar(2)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Serviço -->
+  <div class="step" id="step-3">
+    <div class="step-label">Passo 3 de 5</div>
+    <div class="step-titulo">Qual é o destino? 🏥</div>
+    <div class="step-desc">Para onde você precisa ir?</div>
+
+    <div class="servico-grid">
+      <button class="servico-btn" data-servico="Consulta Médica" onclick="selecionarServico(this)">
+        <span class="icone">🩺</span>Consulta Médica
+      </button>
+      <button class="servico-btn" data-servico="Exame" onclick="selecionarServico(this)">
+        <span class="icone">🔬</span>Exame
+      </button>
+      <button class="servico-btn" data-servico="Fisioterapia" onclick="selecionarServico(this)">
+        <span class="icone">🦽</span>Fisioterapia
+      </button>
+      <button class="servico-btn" data-servico="Escola" onclick="selecionarServico(this)">
+        <span class="icone">🎒</span>Escola
+      </button>
+      <button class="servico-btn" data-servico="Farmácia" onclick="selecionarServico(this)">
+        <span class="icone">💊</span>Farmácia
+      </button>
+      <button class="servico-btn" data-servico="Outro" onclick="selecionarServico(this)">
+        <span class="icone">📍</span>Outro lugar
+      </button>
+    </div>
+
+    <div class="erro-msg" id="erro-3">Por favor, escolha o tipo de transporte.</div>
+
+    <div class="nav">
+      <button class="btn-voltar" onclick="voltar(3)">←</button>
+      <button class="btn-avancar" onclick="avancar(3)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Endereços e data -->
+  <div class="step" id="step-4">
+    <div class="step-label">Passo 4 de 5</div>
+    <div class="step-titulo">De onde e para onde? 🗺️</div>
+    <div class="step-desc">Informe os endereços e a data da viagem.</div>
+
+    <div class="campo">
+      <label for="origem"><span class="emoji">📍</span> Saindo de onde?</label>
+      <textarea id="origem" placeholder="Rua, número, bairro..."></textarea>
+    </div>
+
+    <div class="campo">
+      <label for="destino"><span class="emoji">🏁</span> Indo para onde?</label>
+      <textarea id="destino" placeholder="Nome do local ou endereço completo..."></textarea>
+    </div>
+
+    <div class="campo">
+      <label for="data"><span class="emoji">📅</span> Quando?</label>
+      <input type="date" id="data">
+    </div>
+
+    <div class="campo">
+      <label for="hora"><span class="emoji">🕐</span> Que horas?</label>
+      <input type="time" id="hora">
+    </div>
+
+    <div class="erro-msg" id="erro-4">Preencha origem, destino, data e horário.</div>
+
+    <div class="nav">
+      <button class="btn-voltar" onclick="voltar(4)">←</button>
+      <button class="btn-avancar" onclick="avancar(4)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: Resumo -->
+  <div class="step" id="step-5">
+    <div class="step-label">Passo 5 de 5</div>
+    <div class="step-titulo">Confira seu pedido ✅</div>
+    <div class="step-desc">Está tudo certo? Depois é só enviar!</div>
+
+    <div id="resumo"></div>
+
+    <div class="nav">
+      <button class="btn-voltar" onclick="voltar(5)">← Corrigir</button>
+      <button class="btn-avancar" id="btnEnviar" onclick="enviar()">📲 Enviar pedido</button>
+    </div>
+  </div>
+
+  <!-- STEP SUCESSO -->
+  <div class="step" id="step-sucesso">
+    <div class="sucesso">
+      <span class="sucesso-icon">🎉</span>
+      <h2>Pedido enviado!</h2>
+      <p>A Premium Care recebeu sua solicitação e vai te enviar o <strong>orçamento pelo WhatsApp</strong> em breve.</p>
+
+      <a class="btn-wpp" id="btnWppCliente" href="#" target="_blank">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor"><path d="M19.11 17.21c-.29-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.14-.17.19-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.12.29-.32.44-.48.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.64-1.55-.88-2.13-.23-.55-.47-.47-.64-.48h-.54c-.19 0-.5.07-.77.36-.26.29-1 1-.99 2.44 0 1.44 1.04 2.83 1.19 3.03.15.19 2.04 3.11 5.05 4.36.72.31 1.28.5 1.71.64.72.23 1.37.19 1.89.12.58-.09 1.7-.69 1.94-1.35.24-.67.24-1.24.17-1.35-.07-.12-.26-.19-.55-.34Z"></path><path d="M27.29 4.69A15.85 15.85 0 0 0 16.05 0C7.2 0 0 7.2 0 16.05c0 2.82.74 5.58 2.14 8.01L0 32l8.17-2.1a15.97 15.97 0 0 0 7.88 2.02h.01c8.85 0 16.05-7.2 16.05-16.05 0-4.29-1.67-8.32-4.82-11.18ZM16.06 29.2h-.01a13.2 13.2 0 0 1-6.73-1.84l-.48-.28-4.85 1.25 1.29-4.72-.31-.49a13.15 13.15 0 0 1-2.04-7.08C2.93 8.73 8.73 2.93 16.05 2.93c3.52 0 6.83 1.37 9.32 3.86a13.06 13.06 0 0 1 3.86 9.27c0 7.32-5.85 13.14-13.17 13.14Z"></path></svg>
+        Abrir WhatsApp
+      </a>
+
+      <button class="btn-novo" onclick="reiniciar()">Fazer outro agendamento</button>
+    </div>
+  </div>
+</div>
+
+<p class="rodape">Premium Care Sorocaba · (15) 99255-9683</p>
+
+<script>
+  const WPP_NEGOCIO = '5515992559683';
+  const TOTAL_STEPS = 5;
+
+  let dados = {
+    tipo: '',
+    nome: '',
+    telefone: '',
+    servico: '',
+    origem: '',
+    destino: '',
+    data: '',
+    hora: ''
+  };
+
+  // ── DOTS ───────────────────────────────────────────────
+  function renderDots(atual) {
+    const el = document.getElementById('steps');
+    el.innerHTML = '';
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+      const d = document.createElement('div');
+      d.className = 'step-dot' + (i === atual ? ' ativo' : i < atual ? ' feito' : '');
+      el.appendChild(d);
+    }
+  }
+
+  function irPara(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('ativo'));
+    const el = document.getElementById(n === 'sucesso' ? 'step-sucesso' : `step-${n}`);
+    if (el) el.classList.add('ativo');
+    if (n !== 'sucesso') renderDots(n);
+    else document.getElementById('steps').innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── SELEÇÃO TIPO ───────────────────────────────────────
+  function selecionarTipo(btn) {
+    document.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('selecionado'));
+    btn.classList.add('selecionado');
+    dados.tipo = btn.dataset.tipo;
+    document.getElementById('erro-1').classList.remove('show');
+  }
+
+  // ── SELEÇÃO SERVIÇO ────────────────────────────────────
+  function selecionarServico(btn) {
+    document.querySelectorAll('.servico-btn').forEach(b => b.classList.remove('selecionado'));
+    btn.classList.add('selecionado');
+    dados.servico = btn.dataset.servico;
+    document.getElementById('erro-3').classList.remove('show');
+  }
+
+  // ── VALIDAÇÃO POR STEP ─────────────────────────────────
+  function validarStep(n) {
+    if (n === 1) {
+      if (!dados.tipo) { document.getElementById('erro-1').classList.add('show'); return false; }
+    }
+    if (n === 2) {
+      dados.nome = document.getElementById('nome').value.trim();
+      dados.telefone = document.getElementById('telefone').value.trim();
+      if (!dados.nome || !dados.telefone) { document.getElementById('erro-2').classList.add('show'); return false; }
+      document.getElementById('erro-2').classList.remove('show');
+    }
+    if (n === 3) {
+      if (!dados.servico) { document.getElementById('erro-3').classList.add('show'); return false; }
+    }
+    if (n === 4) {
+      dados.origem = document.getElementById('origem').value.trim();
+      dados.destino = document.getElementById('destino').value.trim();
+      dados.data = document.getElementById('data').value;
+      dados.hora = document.getElementById('hora').value;
+      if (!dados.origem || !dados.destino || !dados.data || !dados.hora) {
+        document.getElementById('erro-4').classList.add('show'); return false;
+      }
+      document.getElementById('erro-4').classList.remove('show');
+    }
+    return true;
+  }
+
+  function avancar(de) {
+    if (!validarStep(de)) return;
+    const prox = de + 1;
+    if (prox === 5) montarResumo();
+    irPara(prox);
+  }
+
+  function voltar(de) { irPara(de - 1); }
+
+  // ── RESUMO ─────────────────────────────────────────────
+  function formatarData(d) {
+    if (!d) return '';
+    const [a, m, dia] = d.split('-');
+    return `${dia}/${m}/${a}`;
+  }
+
+  const TIPO_LABEL = { idoso: '👴 Idoso', crianca: '👧 Criança' };
+
+  function montarResumo() {
+    const r = document.getElementById('resumo');
+    r.innerHTML = `
+      <div class="resumo-item">
+        <span class="resumo-icone">🧍</span>
+        <div><div class="resumo-label">Passageiro</div><div class="resumo-valor">${esc(dados.nome)} · ${TIPO_LABEL[dados.tipo] || dados.tipo}</div></div>
+      </div>
+      <div class="resumo-item">
+        <span class="resumo-icone">📱</span>
+        <div><div class="resumo-label">WhatsApp</div><div class="resumo-valor">${esc(dados.telefone)}</div></div>
+      </div>
+      <div class="resumo-item">
+        <span class="resumo-icone">🚗</span>
+        <div><div class="resumo-label">Tipo de serviço</div><div class="resumo-valor">${esc(dados.servico)}</div></div>
+      </div>
+      <div class="resumo-item">
+        <span class="resumo-icone">📍</span>
+        <div><div class="resumo-label">Origem</div><div class="resumo-valor">${esc(dados.origem)}</div></div>
+      </div>
+      <div class="resumo-item">
+        <span class="resumo-icone">🏁</span>
+        <div><div class="resumo-label">Destino</div><div class="resumo-valor">${esc(dados.destino)}</div></div>
+      </div>
+      <div class="resumo-item">
+        <span class="resumo-icone">📅</span>
+        <div><div class="resumo-label">Data e horário</div><div class="resumo-valor">${formatarData(dados.data)} às ${dados.hora}</div></div>
+      </div>
+    `;
+  }
+
+  // ── ENVIAR ─────────────────────────────────────────────
+  function enviar() {
+    const tipo = TIPO_LABEL[dados.tipo] || dados.tipo;
+    const texto =
+`🚗 *Novo pedido de agendamento*
+
+👤 *Nome:* ${dados.nome}
+🧍 *Tipo:* ${tipo}
+📱 *WhatsApp:* ${dados.telefone}
+🏥 *Serviço:* ${dados.servico}
+📅 *Data:* ${formatarData(dados.data)} às ${dados.hora}
+
+📍 *Origem:*
+${dados.origem}
+
+🏁 *Destino:*
+${dados.destino}
+
+_Por favor, envie o orçamento para este número._`;
+
+    const link = `https://wa.me/${WPP_NEGOCIO}?text=${encodeURIComponent(texto)}`;
+    window.open(link, '_blank');
+
+    // Link de confirmação para o cliente
+    const txtCliente = `Olá ${dados.nome}! 😊 Recebi seu pedido de transporte para ${formatarData(dados.data)}. Em breve vou te enviar o orçamento. Qualquer dúvida é só chamar! — Premium Care Sorocaba 🚗`;
+    const telLimpo = dados.telefone.replace(/\D/g, '');
+    const numCliente = telLimpo.startsWith('55') ? telLimpo : '55' + telLimpo;
+    document.getElementById('btnWppCliente').href = `https://wa.me/${numCliente}?text=${encodeURIComponent(txtCliente)}`;
+
+    irPara('sucesso');
+  }
+
+  // ── REINICIAR ──────────────────────────────────────────
+  function reiniciar() {
+    dados = { tipo: '', nome: '', servico: '', origem: '', destino: '', data: '', hora: '', telefone: '' };
+    document.getElementById('nome').value = '';
+    document.getElementById('telefone').value = '';
+    document.getElementById('origem').value = '';
+    document.getElementById('destino').value = '';
+    document.getElementById('data').value = '';
+    document.getElementById('hora').value = '';
+    document.querySelectorAll('.tipo-btn, .servico-btn').forEach(b => b.classList.remove('selecionado'));
+    irPara(1);
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // INIT
+  renderDots(1);
+</script>
+</body>
+</html>
